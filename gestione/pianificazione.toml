@@ -139,11 +139,16 @@ fase = "RTB"
 inizio = 2026-11-30
 fine = 2026-12-13
 obiettivi = [
-  { testo = "Studio delle tecnologie",                      issue = ["docs#104"], dal = 2026-11-30, al = 2026-12-11 },
-  { testo = "Piano di Progetto: consuntivo dello sprint 2 e pianificazione sprint 3", issue = ["docs#163"], dal = 2026-11-30, al = 2026-12-03 },
-  { testo = "Piano di Qualifica: metriche dello sprint 2",  issue = ["docs#164"], dal = 2026-12-01, al = 2026-12-04 },
-  { testo = "Definizione del PoC: obiettivi e tecnologie repository",  issue = ["poc#3"],    dal = 2026-12-02, al = 2026-12-13 },
-] 
+  { testo = "Studio delle tecnologie",                                                issue = ["docs#104"],                                              dal = 2026-11-30, al = 2026-12-11 },
+  { testo = "Piano di Progetto: consuntivo dello sprint 2 e pianificazione sprint 3", issue = ["docs#163"],                                              dal = 2026-11-30, al = 2026-12-03 },
+  { testo = "Piano di Qualifica: metriche dello sprint 2",                            issue = ["docs#164"],                                              dal = 2026-12-01, al = 2026-12-04 },
+  { testo = "Definizione del PoC: obiettivi e tecnologie repository",                 issue = ["poc#3"],                                                 dal = 2026-12-02, al = 2026-12-13 },
+  { testo = "Proposta architetturale del PoC e analisi API Eggon",                    issue = ["poc#4", "poc#12", "poc#15"],                             dal = 2026-12-07, al = 2026-12-12 },
+  { testo = "Strutturazione del repository PoC, CI e milestone",                      issue = ["poc#5", "poc#8", "poc#11"],                              dal = 2026-12-07, al = 2026-12-12 },
+  { testo = "Fondamenta del PoC, NEXUM simulata e primi esperimenti",                 issue = ["poc#6", "poc#7", "poc#9", "poc#10", "poc#13", "poc#14"], dal = 2026-12-07, al = 2026-12-13 },
+  { testo = "Norme di Progetto: Way of Working del PoC",                              issue = ["docs#172"],                                              dal = 2026-12-07, al = 2026-12-11 },
+  { testo = "Allineamento della pianificazione (ore e obiettivi)",                    issue = ["docs#174", ".github#8"],                                 dal = 2026-12-07, al = 2026-12-12 },
+]
 [sprint.ruoli]
 biasini    = { Analista = 6, Progettista = 7 }
 cescobolla = { Analista = 13 }
