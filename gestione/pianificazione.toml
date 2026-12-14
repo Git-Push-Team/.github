@@ -167,10 +167,10 @@ obiettivi = []
 [sprint.ruoli]
 biasini    = { Programmatore = 6.5 }
 cescobolla = { Progettista = 5 }
-corro      = { Progettista = 4 }
+corro      = { Progettista = 4, Verificatore = 3.5 }
 guglielmo  = { Responsabile = 9 }
 mazzurana  = { Analista = 7 }
-spagnoli   = { Programmatore = 5, Verificatore = 7 }
+spagnoli   = { Programmatore = 5, Verificatore = 3.5 }
 
 # Natale: sprint leggero (come prima)
 [[sprint]]
@@ -240,10 +240,10 @@ obiettivi = []
 [sprint.ruoli]
 biasini    = { Progettista = 10 }
 cescobolla = { Programmatore = 13.5 }
-corro      = { Responsabile = 4.5, Verificatore = 9.5 }
+corro      = { Responsabile = 4.5, Verificatore = 6 }
 guglielmo  = { Programmatore = 3.5, Verificatore = 5 }
 mazzurana  = { Progettista = 11 }
-spagnoli   = { Programmatore = 12 }
+spagnoli   = { Programmatore = 12, Verificatore = 3.5 }
 
 [[sprint]]
 numero = 10
