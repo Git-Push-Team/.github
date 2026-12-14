@@ -163,7 +163,17 @@ numero = 4
 fase = "RTB"
 inizio = 2026-12-14
 fine = 2026-12-27
-obiettivi = []
+obiettivi = [
+  { testo = "Verbale interno del 14 dicembre",                                        issue = ["docs#192"],                                  dal = 2026-12-14, al = 2026-12-15 },
+  { testo = "Aggiornamento di pianificazione.toml con obiettivi e scadenze",          issue = [".github#10"],                                dal = 2026-12-14, al = 2026-12-15 },
+  { testo = "Piano di Progetto: consuntivo dello sprint 3 e pianificazione sprint 4", issue = ["docs#189"],                                  dal = 2026-12-14, al = 2026-12-17 },
+  { testo = "Piano di Qualifica: metriche dello sprint 3",                            issue = ["docs#191"],                                  dal = 2026-12-15, al = 2026-12-18 },
+  { testo = "Aggiornamento dell'Analisi dei Requisiti",                               issue = ["docs#193"],                                  dal = 2026-12-14, al = 2026-12-20 },
+  { testo = "PoC T3: modello ed embedding scelti dalla configurazione",               issue = ["poc#23", "poc#24"],                          dal = 2026-12-14, al = 2026-12-16 },
+  { testo = "PoC T5: server MCP in lettura con identità sicura",                      issue = ["poc#25", "poc#26", "poc#27", "poc#28"],      dal = 2026-12-17, al = 2026-12-21 },
+  { testo = "PoC T4: conoscenza, porzioni citabili e strategie full e RAG",           issue = ["poc#29", "poc#30", "poc#31", "poc#32"],      dal = 2026-12-22, al = 2026-12-27 },
+  { testo = "Pianificazione degli sprint successivi e presentazione del PoC",         issue = ["poc#33"],                                    dal = 2026-12-21, al = 2026-12-27 },
+]
 [sprint.ruoli]
 biasini    = { Programmatore = 6.5 }
 cescobolla = { Progettista = 5 }
