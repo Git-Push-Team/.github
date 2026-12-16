@@ -94,6 +94,16 @@ incontro = "Incontro con Eggon"
 #  cescobolla, biasini, corro, spagnoli. Sprint 4-5 (Natale) leggeri;
 #  sprint 6-7 (sessione d'esami, metà gennaio - inizio febbraio) al massimo
 #  6 ore a testa; le ore tolte alla sessione sono negli sprint 2, 3, 8, 9, 10.
+#
+#  Revisione del 16 dicembre 2026 (sprint 4-10): nello sprint 4 le ore da
+#  Programmatore passano da spagnoli a biasini e quelle da Verificatore da
+#  corro a spagnoli; gli sprint 5-10 sono ridistribuiti di conseguenza,
+#  lasciando invariati i totali per persona e per ruolo; la rotazione del
+#  Responsabile diventa guglielmo, cescobolla, corro, spagnoli, mazzurana,
+#  biasini, spagnoli. Fasi: 5 chiusura del PoC e dei documenti, 6 verifica per
+#  la candidatura RTB, 7 avvio della progettazione PB, 8 progettazione e
+#  prima codifica, 9 codifica, 10 codifica finale e verifica.
+#  Dallo sprint 4 ognuno ha un solo ruolo per sprint.
 # ---------------------------------------------------------------------
 
 [[sprint]]
@@ -175,12 +185,12 @@ obiettivi = [
   { testo = "Pianificazione degli sprint successivi e presentazione del PoC",         issue = ["poc#33"],                                    dal = 2026-12-21, al = 2026-12-27 },
 ]
 [sprint.ruoli]
-biasini    = { Programmatore = 6.5 }
+biasini    = { Programmatore = 11.5 }
 cescobolla = { Progettista = 5 }
-corro      = { Progettista = 4, Verificatore = 3.5 }
+corro      = { Progettista = 4 }
 guglielmo  = { Responsabile = 9 }
 mazzurana  = { Analista = 7 }
-spagnoli   = { Programmatore = 5, Verificatore = 3.5 }
+spagnoli   = { Verificatore = 7 }
 
 # Natale: sprint leggero (come prima)
 [[sprint]]
@@ -191,11 +201,11 @@ fine = 2027-01-10
 obiettivi = []
 [sprint.ruoli]
 biasini    = { Analista = 7 }
-cescobolla = { Programmatore = 8.5 }
-corro      = { Programmatore = 10 }
-guglielmo  = { Verificatore = 3 }
-mazzurana  = { Responsabile = 9 }
-spagnoli   = { Progettista = 6 }
+cescobolla = { Responsabile = 4.5 }
+corro      = { Verificatore = 9.5 }
+guglielmo  = { Amministratore = 6 }
+mazzurana  = { Programmatore = 7.5 }
+spagnoli   = { Progettista = 9 }
 
 # Sessione d'esami: al massimo 6 ore a testa
 [[sprint]]
@@ -205,12 +215,12 @@ inizio = 2027-01-11
 fine = 2027-01-24
 obiettivi = []
 [sprint.ruoli]
-biasini    = { Programmatore = 6 }
+biasini    = { Progettista = 5 }
 cescobolla = { Verificatore = 6 }
-corro      = { Amministratore = 6 }
-guglielmo  = { Progettista = 5 }
+corro      = { Responsabile = 4.5 }
+guglielmo  = { Amministratore = 6 }
 mazzurana  = { Verificatore = 6 }
-spagnoli   = { Responsabile = 4.5 }
+spagnoli   = { Programmatore = 6 }
 
 # Sessione d'esami: al massimo 6 ore a testa
 [[sprint]]
@@ -220,12 +230,12 @@ inizio = 2027-01-25
 fine = 2027-02-07
 obiettivi = []
 [sprint.ruoli]
-biasini    = { Verificatore = 5.5 }
-cescobolla = { Responsabile = 4.5 }
-corro      = { Amministratore = 6 }
-guglielmo  = { Programmatore = 5 }
-mazzurana  = { Progettista = 6 }
-spagnoli   = { Programmatore = 5 }
+biasini    = { Progettista = 5 }
+cescobolla = { Programmatore = 6 }
+corro      = { Programmatore = 6 }
+guglielmo  = { Progettista = 6 }
+mazzurana  = { Progettista = 4.5 }
+spagnoli   = { Responsabile = 4.5 }
 
 [[sprint]]
 numero = 8
@@ -234,11 +244,11 @@ inizio = 2027-02-08
 fine = 2027-02-21
 obiettivi = []
 [sprint.ruoli]
-biasini    = { Responsabile = 4.5, Programmatore = 9.5 }
-cescobolla = { Amministratore = 12 }
-corro      = { Programmatore = 12 }
-guglielmo  = { Progettista = 12 }
-mazzurana  = { Programmatore = 8.5 }
+biasini    = { Programmatore = 10.5 }
+cescobolla = { Programmatore = 16 }
+corro      = { Progettista = 13 }
+guglielmo  = { Progettista = 11 }
+mazzurana  = { Responsabile = 9 }
 spagnoli   = { Verificatore = 12 }
 
 [[sprint]]
@@ -248,12 +258,12 @@ inizio = 2027-02-22
 fine = 2027-03-07
 obiettivi = []
 [sprint.ruoli]
-biasini    = { Progettista = 10 }
-cescobolla = { Programmatore = 13.5 }
-corro      = { Responsabile = 4.5, Verificatore = 6 }
-guglielmo  = { Programmatore = 3.5, Verificatore = 5 }
-mazzurana  = { Progettista = 11 }
-spagnoli   = { Programmatore = 12, Verificatore = 3.5 }
+biasini    = { Responsabile = 4.5 }
+cescobolla = { Amministratore = 12 }
+corro      = { Programmatore = 16 }
+guglielmo  = { Verificatore = 8 }
+mazzurana  = { Progettista = 12.5 }
+spagnoli   = { Programmatore = 16 }
 
 [[sprint]]
 numero = 10
@@ -262,9 +272,9 @@ inizio = 2027-03-08
 fine = 2027-03-21
 obiettivi = []
 [sprint.ruoli]
-biasini    = { Verificatore = 10 }
+biasini    = { Verificatore = 15.5 }
 cescobolla = { Verificatore = 13 }
-corro      = { Progettista = 13 }
-guglielmo  = { Amministratore = 12 }
-mazzurana  = { Programmatore = 13.5 }
-spagnoli   = { Responsabile = 4.5, Progettista = 3 }
+corro      = { Amministratore = 12 }
+guglielmo  = { Programmatore = 8.5 }
+mazzurana  = { Programmatore = 14.5 }
+spagnoli   = { Responsabile = 4.5 }
