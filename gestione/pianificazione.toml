@@ -199,7 +199,18 @@ numero = 5
 fase = "RTB"
 inizio = 2026-12-28
 fine = 2027-01-10
-obiettivi = []
+obiettivi = [
+  { testo = "Verbale interno del 28 dicembre",                                        issue = ["docs#227"],                         dal = 2026-12-28, al = 2026-12-29 },
+  { testo = "Piano di Progetto: consuntivo dello sprint 4 e pianificazione sprint 5", issue = ["docs#225"],                         dal = 2026-12-28, al = 2027-01-03 },
+  { testo = "Piano di Qualifica: metriche dello sprint 4",                            issue = ["docs#226"],                         dal = 2026-12-28, al = 2027-01-03 },
+  { testo = "Piano di Qualifica: specifica dei test",                                 issue = ["docs#216"],                         dal = 2026-12-28, al = 2027-01-10 },
+  { testo = "Motivazione delle scelte tecnologiche",                                  issue = ["docs#228"],                         dal = 2026-12-28, al = 2027-01-10 },
+  { testo = "Miglioramento di processi e controlli",                                  issue = ["docs#212", "docs#213", "docs#222"], dal = 2026-12-28, al = 2027-01-03 },
+  { testo = "Tracciamento dei requisiti nella CI",                                    issue = ["poc#49"],                           dal = 2026-12-28, al = 2027-01-10 },
+  { testo = "PoC T6: orchestratore, API e chat",                                      issue = ["poc#51", "poc#52", "poc#53"],       dal = 2026-12-28, al = 2027-01-02 },
+  { testo = "PoC T7: traccia e valutazione",                                          issue = ["poc#54", "poc#55", "poc#56"],       dal = 2027-01-03, al = 2027-01-07 },
+  { testo = "PoC T8: operazioni con conferma",                                        issue = ["poc#57", "poc#58", "poc#59"],       dal = 2027-01-08, al = 2027-01-10 },
+]
 [sprint.ruoli]
 biasini    = { Analista = 7 }
 cescobolla = { Responsabile = 4.5 }
