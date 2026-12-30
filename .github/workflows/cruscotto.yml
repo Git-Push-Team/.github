@@ -3,6 +3,13 @@
 #   tabelle/*.tex                   tabelle per il Piano di Progetto
 #   diario/sprint-N.md              numeri per il diario di bordo
 #   dati/ore.csv                    tutte le ore registrate
+#   tracciamento/README.md          requisiti e test del PoC (tabelle Markdown)
+#   tabelle/tracciamento-*.tex      le stesse tabelle in LaTeX (nel Piano di
+#                                   Qualifica va solo tracciamento-riepilogo)
+#   dati/tracciamento.csv           una riga per coppia requisito-test
+# Il tracciamento lo genera scripts/tracciamento.py del repository docs; se
+# qualcosa manca il cruscotto si aggiorna lo stesso. Per leggere gli esiti dei
+# test alla GitHub App serve il permesso Actions in lettura (README, passo 1).
 # Parte ogni notte, quando cambia gestione/ e a mano (Actions -> Cruscotto
 # -> Run workflow). Il codice è in gestione/cruscotto.py.
 name: Cruscotto
@@ -46,6 +53,70 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
         run: python3 gestione/cruscotto.py --uscita privato
+
+      # ---------------------------------------------------------------
+      #  Tracciamento requisiti -> test. Nessuno di questi passi può far
+      #  fallire il cruscotto: se uno non riesce, la pagina lo dice.
+      # ---------------------------------------------------------------
+      - name: Scarica l'Analisi dei Requisiti e gli script del tracciamento
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/docs
+          token: ${{ steps.token.outputs.token }}
+          path: docs
+          sparse-checkout: |
+            scripts/scarica_esiti.py
+            scripts/tracciamento.py
+            RTB/documenti/esterni/analisi-dei-requisiti.tex
+            RTB/documenti/esterni/analisi-dei-requisiti.registro.tex
+            PB/documenti/esterni/analisi-dei-requisiti.tex
+            PB/documenti/esterni/analisi-dei-requisiti.registro.tex
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # tracciamento.json dell'ultima esecuzione dei test su main del PoC
+      # (lo carica la CI del poc, passo "Salva gli esiti dei test").
+      - name: Scarica gli esiti dei test del PoC
+        id: esiti_poc
+        continue-on-error: true
+        env:
+          TOKEN_APP: ${{ steps.token.outputs.token }}
+          TOKEN_REPO: ${{ github.token }}
+          REPO_POC: ${{ github.repository_owner }}/poc
+        run: |
+          if [ ! -f docs/scripts/scarica_esiti.py ]; then
+            echo "::notice title=Requisiti e test::Script non ancora presente nel repository docs: esiti non scaricati."
+            exit 0
+          fi
+          python3 docs/scripts/scarica_esiti.py --repo "$REPO_POC" \
+            --uscita .tracciamento/tracciamento.json
+
+      # I file di test allo stesso commit degli esiti, così file e righe
+      # coincidono; senza esiti, l'ultima versione di main.
+      - name: Scarica i test del PoC
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/poc
+          token: ${{ steps.token.outputs.token }}
+          ref: ${{ steps.esiti_poc.outputs.commit || 'main' }}
+          path: poc
+          sparse-checkout: concierge/test
+          persist-credentials: false
+
+      - name: Genera il tracciamento requisiti e test
+        continue-on-error: true
+        env:
+          REPO_POC: ${{ github.repository_owner }}/poc
+        run: |
+          if [ ! -f docs/scripts/tracciamento.py ]; then
+            echo "::notice title=Requisiti e test::Script non ancora presente nel repository docs: tracciamento saltato."
+            exit 0
+          fi
+          python3 docs/scripts/tracciamento.py --docs docs --poc poc \
+            --risultati .tracciamento/tracciamento.json --repo-poc "$REPO_POC" \
+            --uscita .tracciamento/pagina.html --privato privato
 
       - name: Salva nel repository privato
         working-directory: privato

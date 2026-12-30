@@ -11,7 +11,8 @@ Questo repository speciale fa tre cose per tutta l'organizzazione:
    - il **collegamento automatico** di issue e PR al GitHub Project;
    - il **cruscotto** notturno: ore per persona e ruolo rispetto al
      preventivo, sprint, obiettivi, metriche, tabelle e diagrammi di Gantt
-     LaTeX per il Piano di Progetto e numeri per il diario di bordo.
+     LaTeX per il Piano di Progetto e numeri per il diario di bordo. Con il
+     cruscotto si aggiorna anche il **tracciamento requisiti-test** del `poc`.
 
 ```text
 .github/
@@ -82,6 +83,7 @@ deploy key sono disabilitate.
      - *Contents*: **Read and write** (per scrivere il cruscotto in `.github-private`);
      - *Issues*: **Read and write** (commento di riepilogo, reazioni);
      - *Pull requests*: **Read and write** (commenti `/ore` nelle PR);
+     - *Actions*: **Read-only** (per leggere gli esiti dei test dalla CI del `poc`);
      - *Metadata*: Read-only (è già impostato);
    - **Permissions → Organization permissions**:
      - *Projects*: **Read and write**;
@@ -91,6 +93,13 @@ deploy key sono disabilitate.
    file `.pem`. Tenetelo al sicuro e non caricatelo in nessun repository.
 5. Menu a sinistra **Install App** → **Install** accanto a *Git-Push-Team* →
    **All repositories** → **Install**.
+
+> **Se l'App esiste già e manca un permesso**: Organizzazione → **Settings** →
+> **Developer settings** → **GitHub Apps** → **Edit** accanto all'App →
+> **Permissions & events** → cambiate il permesso → **Save changes**. Il
+> permesso nuovo vale solo dopo che un owner lo accetta: Organizzazione →
+> **Settings** → **GitHub Apps** (*Installed GitHub Apps*) → **Review request**
+> accanto all'App → **Accept new permissions**. Chiave e App ID non cambiano.
 
 ### 2. Salvare App ID e chiave nell'organizzazione
 
@@ -242,6 +251,24 @@ solo per gli sprint con almeno un obiettivo) richiedono `\usepackage{pgfgantt}`
 nel preambolo del *Piano di Progetto* e si includono con
 `\input{tabelle/gantt-progetto}` e `\input{tabelle/gantt-sprint-1}`.
 
+## Tracciamento requisiti-test
+
+Dopo il cruscotto, lo stesso workflow incrocia i requisiti dell'Analisi dei
+Requisiti con i test del `poc` e i loro esiti nell'ultima CI di `main`. Il
+programma è `scripts/tracciamento.py` del repository `docs`, che crea anche la
+pagina pubblica [Requisiti e test](https://git-push-team.github.io/docs/tracciamento.html).
+In `.github-private` scrive:
+
+- `tracciamento/README.md`: la pagina con requisiti, test e cose da sistemare,
+  più una riga di riepilogo in fondo al cruscotto;
+- `tabelle/tracciamento-riepilogo.tex`: **l'unica tabella per il Piano di
+  Qualifica**. Le altre due (`-requisiti` e `-test`) sono per consultazione:
+  i loro ID `TP-nnn` cambiano quando si aggiungono test;
+- `dati/tracciamento.csv`: una riga per coppia requisito-test.
+
+La pagina pubblica si aggiorna subito dopo i merge, quella privata ogni notte.
+Se qualcosa manca, il cruscotto si aggiorna lo stesso.
+
 ## Ampliare le metriche
 
 Le metriche sono in `gestione/metriche.py`: ognuna è una funzione che
@@ -276,4 +303,5 @@ Il cruscotto di prova finisce nella cartella `prova/` (non caricatela).
 | `/ore` non fa niente | il repository ha `.github/workflows/ore.yml`? (passo 7). Nella scheda *Actions* del repository c'è l'errore |
 | 😕 sotto un commento `/ore` | il commento di riepilogo dice cosa non va (spesso: manca il ruolo perché lo sprint non è pianificato) |
 | Il cruscotto non si aggiorna | `.github` → *Actions* → *Cruscotto*: leggete l'errore; il repository `.github-private` deve esistere e avere un commit |
+| Nel tracciamento i test compaiono con *esito non disponibile* | permesso *Actions: Read-only* dell'App, accettato da un owner (passo 1); almeno un merge sul `poc` che abbia eseguito i test negli ultimi 90 giorni |
 | *Pianificazione incompleta* nel cruscotto | manca lo sprint di oggi o il ruolo di qualcuno in `pianificazione.toml` |
